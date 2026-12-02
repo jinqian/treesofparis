@@ -2,7 +2,10 @@ name: Update tree data
 
 on:
   schedule:
-    - cron: "0 5 1 * *" # monthly, 1st at 05:00 UTC
+    # Twice a month, on the 1st and the 15th at 05:00 UTC. Paris republishes « Les arbres » and its remarkable trees
+    # weekly (on Fridays) and GPSO daily, but only a few dozen trees change in a week: two refreshes a month keep
+    # the map current without a data PR every week (each one also asks for the website's figures to be updated).
+    - cron: "0 5 1,15 * *"
   workflow_dispatch:
 
 permissions:
@@ -44,13 +47,17 @@ jobs:
         working-directory: android
         run: ./gradlew :core:data:testDebugUnitTest
 
+      # A PR opened with the default GITHUB_TOKEN starts no workflow, so its required checks would never run, and the
+      # repository does not let Actions open PRs: the PR is opened with DATA_UPDATE_TOKEN, a fine-grained token
+      # (this repository only; Contents and Pull requests: read and write). See data/README.md.
       - uses: peter-evans/create-pull-request@v8
         with:
+          token: ${{ secrets.DATA_UPDATE_TOKEN || github.token }}
           branch: chore/update-tree-data
           commit-message: "chore(data): update packaged tree database"
           title: "chore(data): update packaged tree database"
           body: |
-            Monthly refresh of the open tree datasets (Paris Open Data « Les arbres » and « Les arbres remarquables », Grand Paris Seine Ouest, the Hauts-de-Seine remarkable trees).
+            Scheduled refresh of the open tree datasets (Paris Open Data « Les arbres » and « Les arbres remarquables », Grand Paris Seine Ouest, the Hauts-de-Seine remarkable trees).
 
             ```
             ${{ steps.build.outputs.report }}

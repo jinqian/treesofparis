@@ -118,7 +118,7 @@ python3 -m http.server --directory website 8000   # preview the website (map at 
 The app and the website show the same trees; a change on one side usually needs the other. Check these before
 opening a PR, and say in the PR what was updated (or why not).
 
-- **Data update** (a new `trees.db`: the monthly `chore(data)` PR from `.github/workflows/update-data.yml`, or
+- **Data update** (a new `trees.db`: the twice-monthly `chore(data)` PR from `.github/workflows/update-data.yml`, or
   `update_trees.py` run by hand). Update **both** products:
   - *App*: the database ships only with the next release; a `data` commit counts toward one (`release` skill).
   - *Website*: the Pages workflow rebuilds the map's files and the Herbier page from `trees.db` on merge, but some

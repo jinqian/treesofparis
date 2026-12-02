@@ -108,7 +108,7 @@ GitHub Actions (`.github/workflows/`):
 | `pr-title.yml` | pull requests | PR title follows Conventional Commits (PRs are merged with a merge commit, keeping each commit) |
 | `claude-code-review.yml` | pull requests | Claude reviews the change for bugs and `CLAUDE.md` compliance (a required check) |
 | `claude.yml` | `@claude` in an issue or a PR comment | Claude answers or works on the request |
-| `update-data.yml` | monthly, or manually | Rebuilds `trees.db` from the open tree datasets and opens a PR when the data changed |
+| `update-data.yml` | twice a month (1st and 15th), or manually | Rebuilds `trees.db` from the open tree datasets and opens a PR when the data changed |
 | `pages.yml` | pushes to `main` that touch `website/`, `trees.db` or the site's build scripts, or manually | Builds the web map's files and the Herbier page from `trees.db` and publishes the website to GitHub Pages (see [`website/README.md`](website/README.md)) |
 | `release.yml` | `v*` tags, or manually | Builds and signs the App Bundle and uploads it to Google Play as a draft (see [`android/RELEASING.md`](android/RELEASING.md)) |
 
