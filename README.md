@@ -2,23 +2,34 @@
 
 [![CI](https://github.com/jinqian/treesofparis/actions/workflows/ci.yml/badge.svg)](https://github.com/jinqian/treesofparis/actions/workflows/ci.yml)
 
-**Arbres de Paris**, an Android app to explore the trees of Paris and its neighbouring towns on a map: [arbresdeparis.fr](https://arbresdeparis.fr).
+**Arbres de Paris**, an Android app to explore the trees of Paris and its neighbouring towns on a map:
+[Google Play](https://play.google.com/store/apps/details?id=fr.arbresdeparis) · [arbresdeparis.fr](https://arbresdeparis.fr)
+(with a web map and the Herbier).
 
-- **Carte**: 252,975 trees: the 220,339 the City of Paris manages, in Paris and in its sites nearby (cemeteries of
-  Pantin, Thiais, Ivry…), and the 32,636 of Grand Paris Seine Ouest's 8 towns (Boulogne-Billancourt to Ville-d'Avray),
-  on a calm « Herbier » map, light or dark; zoomed out, groups of trees with their count. Show only the remarkable trees or one genus
-  (« Toutes les essences »), find the tree closest to you, and tap a tree for its sheet: height, girth, flowering
-  calendar, Wikipédia and favorite.
+- **Carte**: about 254,000 trees: the ~220,000 the City of Paris manages, in Paris and in its sites nearby (cemeteries
+  of Pantin, Thiais, Ivry…), the ~32,600 of Grand Paris Seine Ouest's 8 towns (Boulogne-Billancourt to
+  Ville-d'Avray), and the ~1,000 remarkable trees of the Hauts-de-Seine, on a calm « Herbier » map, light or dark;
+  zoomed out, groups of trees with their count. Show only the remarkable trees (in gold) or one genus (« Tous les
+  arbres »), find the tree closest to you, and tap a tree for its sheet: height, girth, flowering calendar, Wikipédia,
+  favorite, and « Partager cet arbre » (a link that opens the tree in the app or on arbresdeparis.fr). Remarkable trees
+  have their photo, and Paris's their story (« Son histoire »). Exact figures: `android/core/data/trees-db-meta.json`.
 - **Herbier** (Paris data): the most planted genera with their leaf drawings, flowering through the year, the remarkable trees,
   ages and arrondissements.
-- **Favoris**: the trees you saved, stored only on your device (and in Android's backup).
-- **À propos**: contact, data sources and credits, the open-source projects the app uses.
+- **Favoris**: the trees you saved, stored only on your device (and in Android's backup). A favorite whose tree left the
+  open data stays, marked « Retiré des données de la Ville ».
+- **À propos**: contact, data sources and credits, appearance (light, dark or the phone's setting), crash reports
+  (asked once, off unless accepted), the open-source projects the app uses.
 
 ## Credits
 
 - **Trees:** [Paris Open Data, « Les arbres »](https://opendata.paris.fr/explore/dataset/les-arbres/information/)
   (Ville de Paris, ODbL) and [« Arbres »](https://data.seineouest.fr/explore/dataset/arbres-v2/information/)
   (Grand Paris Seine Ouest, Licence Ouverte 2.0); town boundaries from geo.api.gouv.fr (Licence Ouverte).
+- **Remarkable trees:** [Paris Open Data, « Les arbres remarquables »](https://opendata.paris.fr/explore/dataset/arbresremarquablesparis/information/)
+  (Ville de Paris, ODbL: stories, and photos loaded from the City's server with their credit; ADR 0009) and
+  [« Arbres remarquables »](https://opendata.hauts-de-seine.fr/explore/dataset/fr-229200506-arbres-remarquables/information/)
+  (Département des Hauts-de-Seine, Licence Ouverte: trees and photos; ADR 0010). How the datasets are combined and
+  refreshed: [`data/README.md`](data/README.md).
 - **Flowering months:** the species sheets of the
   [« Guide des Essences de Paris »](https://opendata.paris.fr/explore/dataset/fiches-essences-du-guide-des-essences-de-paris/information/)
   (Ville de Paris, Cerema, 2023, ODbL), listed in `GuideFloweringRepository` and in the app under À propos.
@@ -81,7 +92,7 @@ android/                the Android app: one Gradle build (open this folder in A
   config/               Detekt and Robolectric settings
   fastlane/             Google Play listing texts, images and release notes
   RELEASING.md          versioning, release notes, signing, Google Play upload
-data/                   dataset update scripts (build android/core/data/…/trees.db and the web map's tree files)
+data/                   dataset update scripts: build android/core/data/…/trees.db, the web map's tree files and the Herbier page
 website/                arbresdeparis.fr and its web map, published with GitHub Pages
 docs/                   architecture decision records, roadmap
 scripts/                commit message check
@@ -94,9 +105,12 @@ GitHub Actions (`.github/workflows/`):
 | Workflow | When | What |
 |----------|------|------|
 | `ci.yml` | pull requests, pushes to `main` | Spotless, Detekt, module boundaries, unit tests, Android lint, debug APK, data script tests, dependency review |
-| `pr-title.yml` | pull requests | PR title follows Conventional Commits (it becomes the squash commit message) |
+| `pr-title.yml` | pull requests | PR title follows Conventional Commits (PRs are merged with a merge commit, keeping each commit) |
+| `claude-code-review.yml` | pull requests | Claude reviews the change for bugs and `CLAUDE.md` compliance (a required check) |
+| `claude.yml` | `@claude` in an issue or a PR comment | Claude answers or works on the request |
 | `update-data.yml` | monthly, or manually | Rebuilds `trees.db` from the open tree datasets and opens a PR when the data changed |
-| `pages.yml` | pushes to `main` that touch `website/`, or manually | Publishes the website to GitHub Pages (see [`website/README.md`](website/README.md)) |
+| `pages.yml` | pushes to `main` that touch `website/`, `trees.db` or the site's build scripts, or manually | Builds the web map's files and the Herbier page from `trees.db` and publishes the website to GitHub Pages (see [`website/README.md`](website/README.md)) |
+| `release.yml` | `v*` tags, or manually | Builds and signs the App Bundle and uploads it to Google Play as a draft (see [`android/RELEASING.md`](android/RELEASING.md)) |
 
 Dependabot keeps Gradle, GitHub Actions and Python dev dependencies up to date.
 

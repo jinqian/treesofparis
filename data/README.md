@@ -4,7 +4,7 @@ The app ships open tree datasets as a pre-packaged SQLite database, `android/cor
 
 | Source | Trees | Licence | Module |
 |--------|-------|---------|--------|
-| [« Les arbres », Ville de Paris](https://opendata.paris.fr/explore/dataset/les-arbres/information/) | 220,339 | ODbL | `update_trees.py` |
+| [« Les arbres », Ville de Paris](https://opendata.paris.fr/explore/dataset/les-arbres/information/) | 220,279 | ODbL | `update_trees.py` |
 | [« Les arbres remarquables », Ville de Paris](https://opendata.paris.fr/explore/dataset/arbresremarquablesparis/information/) | 181 stories (table `remarkable_trees`, ADR 0009) | ODbL | `remarkable.py` |
 | [« Arbres », Grand Paris Seine Ouest](https://data.seineouest.fr/explore/dataset/arbres-v2/information/) (8 towns) | 32,636 | Licence Ouverte 2.0 | `gpso.py` |
 | [« Arbres remarquables », Département des Hauts-de-Seine](https://opendata.hauts-de-seine.fr/explore/dataset/fr-229200506-arbres-remarquables/information/) (36 towns) | 1,019 trees + 41 GPSO trees made remarkable (details in `remarkable_trees`, ADR 0010) | Licence Ouverte | `hauts_de_seine.py` |
@@ -55,9 +55,8 @@ top-level fields describe the Paris data:
 The app shows the extraction date and the number of trees in À propos (« Extraction du 6 novembre 2026 · 220 339
 arbres »): `:core:data` reads the file at build time into `BuildConfig` and provides it as `DatasetInfo`.
 
-**Current extraction:** Paris downloaded on 2026-11-06 at 16:30 UTC (dataset last modified 2026-11-06 09:34 UTC),
-220,339 records read and kept; GPSO downloaded on 2026-11-10 (dataset last modified 2026-11-10 11:49 UTC), 32,684
-read, 32,636 kept (48 stumps dropped). 252,975 trees in all; data version 3.
+**Current extraction:** see `android/core/data/trees-db-meta.json`, which every run rewrites: the
+download dates, each dataset's own « last modified » date, the counts and the data version.
 
 ## What the script does
 
