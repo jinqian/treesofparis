@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -502,7 +503,11 @@ def fetch_metadata(url: str = METADATA_URL) -> dict | None:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
-            return json.load(response)
+            body = response.read()
+        # Opendatasoft may answer in gzip even though urllib does not ask for it, and not always with a header.
+        if body[:2] == b"\x1f\x8b":
+            body = gzip.decompress(body)
+        return json.loads(body)
     except (OSError, ValueError) as error:
         print(f"WARNING: could not read the dataset metadata ({error}); datasetModifiedAt left empty.")
         return None
