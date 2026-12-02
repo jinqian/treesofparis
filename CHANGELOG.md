@@ -3,6 +3,17 @@
 All notable changes to Arbres de Paris. Generated from the commit history with [git-cliff](https://git-cliff.org);
 see `android/RELEASING.md`. User-facing release notes, in French, are in `android/fastlane/metadata/android/fr-FR/changelogs/`.
 
+## [0.4.1] - 2026-12-02
+
+### Added
+
+- **website**: Link to Google Play now that the app is public
+
+### Fixed
+
+- **data**: Read gzipped Opendatasoft metadata
+- **website**: Let shared tree links open the Google Play app
+
 ## [0.4.0] - 2026-11-16
 
 ### Added

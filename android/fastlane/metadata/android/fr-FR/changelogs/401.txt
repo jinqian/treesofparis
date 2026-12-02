@@ -1,0 +1,3 @@
+• Les arbres sont à jour avec les données de décembre de Paris et de Grand Paris Seine Ouest : 253 934 arbres sur la carte. Les arbres abattus ou remplacés en disparaissent.
+• Un favori qui n'est plus dans les données reste dans vos Favoris, marqué « Retiré des données de la Ville ».
+Merci pour vos retours !
