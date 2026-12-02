@@ -124,8 +124,8 @@ opening a PR, and say in the PR what was updated (or why not).
   - *Website*: the Pages workflow rebuilds the map's files and the Herbier page from `trees.db` on merge, but some
     figures are written by hand. Update them in the same PR: in `website/index.html` the description and
     `og:description`, the hero paragraph and the « En chiffres » figures (trees, genera, remarkable trees), and in
-    `website/maps/index.html` the description, `og:description` and the `#count` fallback. Get them with
-    `sqlite3 android/core/data/src/main/assets/trees.db "SELECT COUNT(*), COUNT(DISTINCT genus), SUM(remarkable) FROM trees"`.
+    `website/maps/index.html` the description, `og:description` and the `#count` fallback, and in
+    `website/arbre/index.html` the `og:description`. Get them with `sqlite3 android/core/data/src/main/assets/trees.db "SELECT COUNT(*), COUNT(DISTINCT genus), SUM(remarkable) FROM trees"`.
     The app-screenshot alt text in `index.html` quotes the Herbier's figures (Paris only): refresh it with the
     screenshot (next point). Then build and preview the site (`build_web_map.py`, `build_herbier.py`).
 - **App release** (`chore(release)`, `release` skill). Update the website's app screenshots, `website/images/
