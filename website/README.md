@@ -32,10 +32,11 @@ python3 data/scripts/build_herbier.py              # the Herbier page (/herbier/
 python3 -m http.server --directory website 8000   # then open http://localhost:8000 (the map: /maps/)
 ```
 
-## When the app is on a store
+## The store link
 
-Replace the « Bientôt disponible sur Android » block (`div.store-badge`) in `index.html` with the link (the comment above it has the
-Play Store URL for `fr.arbresdeparis`). Use Google's official badge only once the store listing exists.
+The landing page's « Disponible sur Google Play » pill (`a.store-badge` in `index.html`) links to the Play Store page of
+`fr.arbresdeparis`. It is drawn in the site's style; Google's official badge would need its artwork and its
+[brand guidelines](https://partnermarketinghub.withgoogle.com/brands/google-play/).
 
 ## Domain setup (once)
 
