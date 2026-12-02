@@ -125,14 +125,14 @@ git push origin v<version>
 ## 8. The upload
 
 The tag starts the Release workflow: version check, signed bundle, then fastlane `supply` uploads the bundle, its R8
-mapping and the note as a **draft** on closed testing (`alpha`).
+mapping and the note as a **draft** on the **production** track.
 
 ```bash
 gh run list --workflow Release --limit 1
 gh run watch <run-id> --exit-status
 ```
 
-When it is green, tell the user: the draft is in the Play Console (Test and release → Closed testing); **they** check
+When it is green, tell the user: the draft is in the Play Console (Test and release → Production); **they** check
 it and send it for review — leave review, rollout and store listing changes to them. If the workflow fails, read the
 log (`gh run view <run-id> --log-failed`) and fix forward: a new commit and, if the tag itself was wrong, a new patch
 version — never try to move a tag.
@@ -143,5 +143,6 @@ version — never try to move a tag.
 - Don't edit `CHANGELOG.md` by hand or commit the note with more than 500 characters.
 - Don't touch signing keys, `keystore.properties`, `google-services.json` or the service account file; they are
   git-ignored and live in repository secrets.
-- Don't change the track or status (`alpha`, `draft`) unless the user asks; until the app is published, Google Play
-  only accepts drafts from the API.
+- Don't change the track or status (`production`, `draft`) unless the user asks: the draft lets the user check each
+  production release before it reaches users. A build for testers first: run the workflow by hand with `alpha`, then
+  promote it in the Play Console (a versionCode can be uploaded only once).

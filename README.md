@@ -110,7 +110,7 @@ GitHub Actions (`.github/workflows/`):
 | `claude.yml` | `@claude` in an issue or a PR comment | Claude answers or works on the request |
 | `update-data.yml` | twice a month (1st and 15th), or manually | Rebuilds `trees.db` from the open tree datasets and opens a PR when the data changed |
 | `pages.yml` | pushes to `main` that touch `website/`, `trees.db` or the site's build scripts, or manually | Builds the web map's files and the Herbier page from `trees.db` and publishes the website to GitHub Pages (see [`website/README.md`](website/README.md)) |
-| `release.yml` | `v*` tags, or manually | Builds and signs the App Bundle and uploads it to Google Play as a draft (see [`android/RELEASING.md`](android/RELEASING.md)) |
+| `release.yml` | `v*` tags, or manually | Builds and signs the App Bundle and uploads it to Google Play as a production draft (see [`android/RELEASING.md`](android/RELEASING.md)) |
 
 Dependabot keeps Gradle, GitHub Actions and Python dev dependencies up to date.
 

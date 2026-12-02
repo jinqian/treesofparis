@@ -1,7 +1,7 @@
 # Releasing
 
 How to cut a release of Arbres de Paris: versioning, release notes, tagging and the signed bundle. CI builds and
-signs the bundle on each tag and uploads it to Google Play as a draft on the closed testing track.
+signs the bundle on each tag and uploads it to Google Play as a draft on the production track.
 
 Paths and `./gradlew` commands here are relative to `android/`, where the Gradle build lives; git commands work from
 anywhere in the repository.
@@ -46,9 +46,15 @@ watermark », not « update screen »).
    git push origin v<versionName>
    ```
 6. The tag starts the Release workflow. It builds the signed App Bundle (see « Release build » below), then uploads
-   it to Google Play with its R8 mapping file and the French note, as a **draft** on the closed testing track
-   (`alpha`). See « Google Play upload » below.
-7. In the Play Console (Test and release → Closed testing), check the draft and send it for review / roll it out.
+   it to Google Play with its R8 mapping file and the French note, as a **draft** on the **production** track. See
+   « Google Play upload » below.
+7. In the Play Console (Test and release → Production), check the draft (countries, rollout percentage, note) and send
+   it for review. Managed publishing is off: it goes live as soon as Google approves it.
+
+Testers on closed testing (`alpha`) get production releases too, unless they opt out of the test. To try a build
+with them first, run the workflow by hand with the `alpha` track, then promote that release to Production in the Play
+Console (Promote release → Production): Google Play refuses a second upload of the same versionCode, so CI can't
+upload it again to production.
 
 To upload to another track, or to roll out at once, run the workflow from the Actions tab (Release → Run workflow)
 and pick the track and status. Untick « Upload to Google Play » to only build the bundle. Locally,
@@ -114,8 +120,8 @@ never changes the store listing, the description or the images. It signs in with
 1. In [Google Cloud](https://console.cloud.google.com), pick (or create) a project, enable the **Google Play Android
    Developer API**, then IAM → Service accounts → create one (no role needed) → Keys → Add key → JSON.
 2. In the Play Console → Users and permissions → Invite new user: the service account's email, with access to
-   Arbres de Paris only and the « Release to testing tracks » permission (add « Release to production » later, if
-   CI should also publish to production).
+   Arbres de Paris only and the « Release to testing tracks » and « Release to production, exclude devices, and use
+   Play App Signing » permissions (production is the default track since 0.4.1).
 3. Store the key as a secret, then delete the downloaded file:
    ```bash
    base64 -i play-service-account.json | gh secret set PLAY_SERVICE_ACCOUNT_JSON
@@ -125,7 +131,8 @@ Two Google Play limits:
 - **The first bundle goes up by hand.** The API can only add releases to an app that already has one: upload the
   first bundle in the Play Console (download it from the workflow run, with « Upload to Google Play » unticked).
 - **Drafts only until the app is reviewed.** While the app has never been published, Google Play accepts only
-  `draft` releases from the API, so keep the `draft` status; `completed` works once the app is live.
+  `draft` releases from the API; `completed` works now that the app is live, but tags keep `draft` so that a person
+  checks each production release before it reaches users.
 
 **Build and measure.**
 

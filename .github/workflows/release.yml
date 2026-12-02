@@ -1,7 +1,8 @@
 name: Release
 
 # Builds the signed App Bundle on a version tag (or by hand), keeps it with its R8 mapping file, and uploads both to
-# Google Play with fastlane supply, as a draft release on the chosen track. See android/RELEASING.md.
+# Google Play with fastlane supply, as a draft release on the chosen track: production for a tag (the app is public),
+# finished and rolled out by hand in the Play Console. See android/RELEASING.md.
 on:
   push:
     tags: ["v*"]
@@ -10,8 +11,8 @@ on:
       track:
         description: Google Play track
         type: choice
-        options: [alpha, internal, beta, production]
-        default: alpha
+        options: [production, alpha, internal, beta]
+        default: production
       status:
         description: "Release status: draft (finish in the Play Console) or completed (rolled out at once)"
         type: choice
@@ -130,7 +131,7 @@ jobs:
         if: github.event_name == 'push' || inputs.upload
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          TRACK: ${{ inputs.track || 'alpha' }}
+          TRACK: ${{ inputs.track || 'production' }}
           STATUS: ${{ inputs.status || 'draft' }}
         run: |
           if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
