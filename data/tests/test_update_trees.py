@@ -1,6 +1,8 @@
 """Tests for data/scripts/update_trees.py. Run: data/.venv/bin/python -I -m pytest data/tests"""
 
 import contextlib
+import gzip
+import io
 import json
 import os
 import re
@@ -241,6 +243,30 @@ def test_dataset_modified_at_reads_opendatasoft_metadata():
     payload = {"metas": {"default": {"modified": "2026-11-06T09:34:19+00:00", "records_count": 220339}}}
     assert ut.dataset_modified_at(payload) == "2026-11-06T09:34:19+00:00"
     assert ut.dataset_modified_at({"metas": {}}) is None
+
+
+class FakeResponse(io.BytesIO):
+    def __init__(self, body: bytes, headers: dict):
+        super().__init__(body)
+        self.headers = headers
+
+
+METADATA = {"metas": {"default": {"modified": "2026-12-01T09:00:00+00:00"}}}
+
+
+@pytest.mark.parametrize(
+    "body, headers",
+    [
+        (json.dumps(METADATA).encode(), {}),
+        (gzip.compress(json.dumps(METADATA).encode()), {"Content-Encoding": "gzip"}),
+        # opendata.paris.fr has sent gzip without saying so (December 2026 update): the magic bytes tell.
+        (gzip.compress(json.dumps(METADATA).encode()), {}),
+    ],
+    ids=["plain", "gzip", "gzip-undeclared"],
+)
+def test_fetch_metadata_reads_plain_and_gzipped_responses(monkeypatch, body, headers):
+    monkeypatch.setattr(ut.urllib.request, "urlopen", lambda request, timeout: FakeResponse(body, headers))
+    assert ut.dataset_modified_at(ut.fetch_metadata("https://example.test/dataset")) == "2026-12-01T09:00:00+00:00"
 
 
 def test_build_meta_records_source_counts_and_version(cleaned):
