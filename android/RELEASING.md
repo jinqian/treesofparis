@@ -121,7 +121,7 @@ never changes the store listing, the description or the images. It signs in with
    Developer API**, then IAM → Service accounts → create one (no role needed) → Keys → Add key → JSON.
 2. In the Play Console → Users and permissions → Invite new user: the service account's email, with access to
    Arbres de Paris only and the « Release to testing tracks » and « Release to production, exclude devices, and use
-   Play App Signing » permissions (production is the default track since 0.4.1).
+   Play App Signing » permissions: a tag uploads to production (from the release after 0.4.1).
 3. Store the key as a secret, then delete the downloaded file:
    ```bash
    base64 -i play-service-account.json | gh secret set PLAY_SERVICE_ACCOUNT_JSON
