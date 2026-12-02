@@ -46,7 +46,6 @@
       <a href="herbier/">L’herbier</a>
       <a href="#application">L’application</a>
       <a href="#donnees">Les données</a>
-      <a href="#testeurs">Devenir testeur</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -56,21 +55,16 @@
       <div class="hero-text">
         <h1 id="titre">Les arbres de Paris et d’alentour, un&nbsp;par&nbsp;un.</h1>
         <p>Platanes, tilleuls, marronniers, ginkgos : les 253 934 arbres de Paris et de huit villes voisines, de Boulogne-Billancourt à Meudon, sur une carte, avec leur nom, leur taille, leur floraison, et en or les arbres remarquables, jusqu’aux parcs et forêts des Hauts-de-Seine. Ouvrez la carte et découvrez l’arbre juste à côté de vous.</p>
-        <!--
-          Lien du store, à mettre ici quand l'application sera publiée, à la place du <div> ci-dessous :
-          <a class="store-badge" href="https://play.google.com/store/apps/details?id=fr.arbresdeparis">…</a>
-        -->
         <div class="hero-actions">
           <a class="map-button" href="maps/" data-goatcounter-click="click-ouvrir-carte">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>
             <span><small>Dans le navigateur</small><strong>Ouvrir la carte</strong></span>
           </a>
-          <div class="store-badge">
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=fr.arbresdeparis" data-goatcounter-click="click-google-play">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg>
-            <span><small>Bientôt disponible</small><strong>sur Android</strong></span>
-          </div>
+            <span><small>Disponible sur</small><strong>Google Play</strong></span>
+          </a>
         </div>
-        <a class="hero-link" href="#testeurs">Essayer l’application avant sa sortie →</a>
       </div>
 
       <div class="phones">
@@ -129,42 +123,6 @@
           <p>Les arbres viennent du jeu de données <a href="https://opendata.paris.fr/explore/dataset/les-arbres/information/">« Les arbres »</a> publié par la Ville de Paris sous licence ODbL, et actualisé régulièrement. Ceux de Boulogne-Billancourt, Chaville, Issy-les-Moulineaux, Marnes-la-Coquette, Meudon, Sèvres, Vanves et Ville-d’Avray viennent du jeu de données <a href="https://data.seineouest.fr/explore/dataset/arbres-v2/information/">« Arbres »</a> de Grand Paris Seine Ouest, sous Licence Ouverte.</p>
           <p>Le fond de carte, dessiné aux couleurs de l’herbier avec <a href="https://maplibre.org">MapLibre</a>, vient d’<a href="https://openfreemap.org">OpenFreeMap</a> : des tuiles <a href="https://www.openmaptiles.org/">OpenMapTiles</a> faites des données d’<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> et de ses contributeurs (licence ODbL).</p>
           <p>Les mois de floraison viennent du <a href="https://opendata.paris.fr/explore/dataset/fiches-essences-du-guide-des-essences-de-paris/information/">« Guide des Essences de Paris »</a> (Ville de Paris, Cerema) ; les fiches renvoient à Wikipédia.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="testeurs" class="wrap section" aria-labelledby="titre-testeurs">
-      <div class="section-head">
-        <h2 id="titre-testeurs">Devenez testeur</h2>
-        <p>Avant sa sortie sur Google Play, l’application passe par un test fermé, ouvert dès maintenant. Il vous faut un téléphone Android et un compte Google.</p>
-        <p class="tester-why"><strong>Pourquoi un test fermé ?</strong> Google Play demande aux développeurs indépendants de faire tester leur application avant de la publier pour tous : « au moins 12 testeurs […] depuis au moins 14 jours sans interruption » (<a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=fr">aide Google Play Console</a>). Chaque testeur qui garde l’application deux semaines rapproche donc sa sortie.</p>
-      </div>
-      <div class="testers">
-        <ol class="tester-steps">
-          <li>
-            <h3>Rejoignez le groupe</h3>
-            <p>Inscrivez-vous au groupe « Testeurs Arbres de Paris » avec l’adresse du compte Google que vous utilisez dans le Play Store de votre téléphone.</p>
-          </li>
-          <li>
-            <h3>Installez l’application</h3>
-            <p>Sur ce téléphone, ouvrez la page Google Play d’Arbres de Paris et installez-la. Elle n’apparaît pas encore dans la recherche du Play Store : passez par le lien. Google Play peut mettre de quelques minutes à quelques heures pour vous ouvrir l’accès après votre inscription au groupe : si l’application n’est pas encore disponible, réessayez un peu plus tard.</p>
-          </li>
-          <li>
-            <h3>Gardez-la et dites-nous</h3>
-            <p>Gardez l’application au moins quatorze jours, c’est une condition de Google pour sa sortie. Vos remarques sont les bienvenues.</p>
-          </li>
-        </ol>
-        <div class="tester-join">
-          <a class="join-button" href="https://groups.google.com/g/testeurs-arbres-de-paris" data-goatcounter-click="click-rejoindre-groupe">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></svg>
-            1. Rejoindre le groupe des testeurs
-          </a>
-          <a class="join-button join-button--secondary" href="https://play.google.com/store/apps/details?id=fr.arbresdeparis" data-goatcounter-click="click-google-play">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg>
-            2. Installer depuis Google Play
-          </a>
-          <p>Si Google Play affiche « Article introuvable », vérifiez que le Play Store utilise bien le compte inscrit au groupe. Si c’est le cas, l’accès n’est sans doute pas encore ouvert : il peut prendre de quelques minutes à quelques heures après l’inscription.</p>
-          <p>Le groupe est hébergé par Google Groups. Les membres ne voient pas les adresses des autres, et vous pouvez le quitter à tout moment (<a href="confidentialite/#testeurs">confidentialité</a>).</p>
         </div>
       </div>
     </section>
