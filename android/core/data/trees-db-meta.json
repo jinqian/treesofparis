@@ -1,23 +1,23 @@
 {
-  "dataVersion": 6,
-  "datasetModifiedAt": "2026-11-27T09:34:18+00:00",
+  "dataVersion": 7,
+  "datasetModifiedAt": "2026-12-11T09:34:53+00:00",
   "dropped": {
     "duplicateIds": 0,
     "invalidCoordinates": 0,
     "outsideCoverage": 0
   },
-  "extractedAt": "2026-12-01T23:16:39Z",
+  "extractedAt": "2026-12-16T00:55:43Z",
   "license": "ODbL",
   "otherSources": [
     {
-      "datasetModifiedAt": "2026-12-01T11:47:11+00:00",
+      "datasetModifiedAt": "2026-12-15T11:47:55+00:00",
       "dropped": {
         "alreadyInParisData": 0,
         "invalidCoordinates": 0,
         "outsideCoverage": 0,
         "stumps": 48
       },
-      "extractedAt": "2026-12-01T23:16:45Z",
+      "extractedAt": "2026-12-16T00:55:47Z",
       "id": "gpso",
       "license": "Licence Ouverte 2.0",
       "recordsKept": 32636,
@@ -26,8 +26,8 @@
       "sourceExport": "https://data.seineouest.fr/api/explore/v2.1/catalog/datasets/arbres-v2/exports/csv?delimiter=%3B"
     },
     {
-      "datasetModifiedAt": "2026-11-27T11:45:05+00:00",
-      "extractedAt": "2026-12-01T23:16:45Z",
+      "datasetModifiedAt": "2026-12-11T11:45:06+00:00",
+      "extractedAt": "2026-12-16T00:55:48Z",
       "id": "remarquables",
       "license": "ODbL",
       "recordsKept": 1241,
@@ -43,7 +43,7 @@
         "mergedIntoGpsoTrees": 41,
         "outsideCoverage": 0
       },
-      "extractedAt": "2026-12-01T23:16:47Z",
+      "extractedAt": "2026-12-16T00:55:50Z",
       "id": "hds",
       "license": "Licence Ouverte",
       "recordsKept": 1019,
@@ -52,10 +52,10 @@
       "sourceExport": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/fr-229200506-arbres-remarquables/exports/json"
     }
   ],
-  "recordsKept": 220279,
-  "recordsRead": 220279,
+  "recordsKept": 220276,
+  "recordsRead": 220276,
   "source": "https://opendata.paris.fr/explore/dataset/les-arbres/information/",
   "sourceExport": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/les-arbres/exports/csv?delimiter=%3B",
-  "treesKept": 253934,
-  "wikipediaLinks": 1063
+  "treesKept": 253931,
+  "wikipediaLinks": 1064
 }
